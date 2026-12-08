@@ -249,6 +249,7 @@ final readonly class PhpAstParser
                         : $this->nullableStringArgument(attribute: $openApiProperty, name: 'items', position: 6)
                             ?? $this->listItemType($property->getDocComment()?->getText()),
                     unionTypes: $this->unionClassTypes($property->type),
+                    scalarUnionTypes: $this->scalarUnionTypes($property->type),
                     format: $openApiProperty === null ? null : $this->nullableStringArgument(attribute: $openApiProperty, name: 'format', position: 0),
                     pattern: $openApiProperty === null ? null : $this->nullableStringArgument(attribute: $openApiProperty, name: 'pattern', position: 1),
                     minimum: $openApiProperty === null ? null : $this->nullableIntArgument(attribute: $openApiProperty, name: 'minimum', position: 2),
@@ -259,6 +260,7 @@ final readonly class PhpAstParser
                     itemsPattern: $openApiProperty === null ? null : $this->nullableStringArgument(attribute: $openApiProperty, name: 'itemsPattern', position: 9),
                     itemsMinLength: $openApiProperty === null ? null : $this->nullableIntArgument(attribute: $openApiProperty, name: 'itemsMinLength', position: 10),
                     itemsMaxLength: $openApiProperty === null ? null : $this->nullableIntArgument(attribute: $openApiProperty, name: 'itemsMaxLength', position: 11),
+                    required: $openApiProperty === null ? null : $this->nullableBoolArgument(attribute: $openApiProperty, name: 'required', position: 12),
                     defaultValue: $this->scalarDefaultValue($propertyProperty->default),
                 );
             }
@@ -290,6 +292,7 @@ final readonly class PhpAstParser
                         : $this->nullableStringArgument(attribute: $openApiProperty, name: 'items', position: 6)
                             ?? $this->paramListItemType(docComment: $constructorDocComment, parameterName: $parameterName),
                     unionTypes: $this->unionClassTypes($parameter->type),
+                    scalarUnionTypes: $this->scalarUnionTypes($parameter->type),
                     format: $openApiProperty === null ? null : $this->nullableStringArgument(attribute: $openApiProperty, name: 'format', position: 0),
                     pattern: $openApiProperty === null ? null : $this->nullableStringArgument(attribute: $openApiProperty, name: 'pattern', position: 1),
                     minimum: $openApiProperty === null ? null : $this->nullableIntArgument(attribute: $openApiProperty, name: 'minimum', position: 2),
@@ -300,6 +303,7 @@ final readonly class PhpAstParser
                     itemsPattern: $openApiProperty === null ? null : $this->nullableStringArgument(attribute: $openApiProperty, name: 'itemsPattern', position: 9),
                     itemsMinLength: $openApiProperty === null ? null : $this->nullableIntArgument(attribute: $openApiProperty, name: 'itemsMinLength', position: 10),
                     itemsMaxLength: $openApiProperty === null ? null : $this->nullableIntArgument(attribute: $openApiProperty, name: 'itemsMaxLength', position: 11),
+                    required: $openApiProperty === null ? null : $this->nullableBoolArgument(attribute: $openApiProperty, name: 'required', position: 12),
                     defaultValue: $this->scalarDefaultValue($parameter->default),
                 );
             }
@@ -707,6 +711,28 @@ final readonly class PhpAstParser
         }
         return \count($classTypes) >= 2 ? $classTypes : [];
     }
+    /** @return list<string> */
+    private function scalarUnionTypes(Node|null $type): array
+    {
+        if (!$type instanceof Node\UnionType) {
+            return [];
+        }
+
+        $members = [];
+        foreach ($type->types as $member) {
+            $name = $this->baseTypeName($this->typeName($member));
+            if ($name === 'null') {
+                continue;
+            }
+            if (!\in_array(needle: $name, haystack: ['string', 'int', 'float', 'bool', 'array'], strict: true)) {
+                return [];
+            }
+            $members[] = $name;
+        }
+
+        return \count($members) > 1 ? $members : [];
+    }
+
     private function isScalarType(string $type): bool
     {
         return \in_array(needle: \strtolower($type), haystack: ['string', 'int', 'integer', 'float', 'double', 'bool', 'boolean', 'array', 'mixed', 'object', 'iterable', 'callable', 'self', 'static'], strict: true);

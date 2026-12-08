@@ -25,5 +25,6 @@ final readonly class OpenApiProperty
         public string|null $itemsPattern = null,
         public int|null $itemsMinLength = null,
         public int|null $itemsMaxLength = null,
+        public bool|null $required = null,
     ) {}
 }
