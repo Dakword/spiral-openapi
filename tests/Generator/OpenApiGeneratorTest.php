@@ -488,7 +488,7 @@ final class OpenApiGeneratorTest extends TestCase
         self::assertContains('createdAt', $required);
         self::assertNotContains('nickname', $required);
         self::assertNotContains('health', $required);
-        self::assertNotContains('tags', $required);
+        self::assertContains('tags', $required);
         self::assertNotContains('deletedAt', $required);
     }
     private function assertUserResourceNullableSchemaForOpenApi30(OpenApiSpecNode $schemas): void
@@ -524,7 +524,7 @@ final class OpenApiGeneratorTest extends TestCase
         self::assertContains('email', $required);
         self::assertNotContains('nickname', $required);
         self::assertNotContains('health', $required);
-        self::assertNotContains('tags', $required);
+        self::assertContains('tags', $required);
     }
     /**
      * Тело успешного ответа описано схемой компонентов, а операция только ссылается на неё:

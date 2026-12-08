@@ -260,7 +260,6 @@ final readonly class PhpAstParser
                     itemsPattern: $openApiProperty === null ? null : $this->nullableStringArgument(attribute: $openApiProperty, name: 'itemsPattern', position: 9),
                     itemsMinLength: $openApiProperty === null ? null : $this->nullableIntArgument(attribute: $openApiProperty, name: 'itemsMinLength', position: 10),
                     itemsMaxLength: $openApiProperty === null ? null : $this->nullableIntArgument(attribute: $openApiProperty, name: 'itemsMaxLength', position: 11),
-                    required: $openApiProperty === null ? null : $this->nullableBoolArgument(attribute: $openApiProperty, name: 'required', position: 12),
                     defaultValue: $this->scalarDefaultValue($propertyProperty->default),
                 );
             }
@@ -303,7 +302,6 @@ final readonly class PhpAstParser
                     itemsPattern: $openApiProperty === null ? null : $this->nullableStringArgument(attribute: $openApiProperty, name: 'itemsPattern', position: 9),
                     itemsMinLength: $openApiProperty === null ? null : $this->nullableIntArgument(attribute: $openApiProperty, name: 'itemsMinLength', position: 10),
                     itemsMaxLength: $openApiProperty === null ? null : $this->nullableIntArgument(attribute: $openApiProperty, name: 'itemsMaxLength', position: 11),
-                    required: $openApiProperty === null ? null : $this->nullableBoolArgument(attribute: $openApiProperty, name: 'required', position: 12),
                     defaultValue: $this->scalarDefaultValue($parameter->default),
                 );
             }

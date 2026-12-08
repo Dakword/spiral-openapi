@@ -42,10 +42,9 @@ final readonly class PropertyMetadata
         public int|null $itemsMaxLength = null,
         public string|int|bool|null $defaultValue = null,
         public array $scalarUnionTypes = [],
-        public bool|null $required = null,
     ) {}
     public function isRequired(): bool
     {
-        return $this->required ?? (!$this->nullable && !$this->hasDefault);
+        return !$this->hasDefault;
     }
 }

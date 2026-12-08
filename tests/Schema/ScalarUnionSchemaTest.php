@@ -27,6 +27,7 @@ final class ScalarUnionSchemaTest extends TestCase
         );
 
         self::assertTrue($fixture->properties[0]->isRequired());
+        self::assertFalse($fixture->properties[1]->isRequired());
         self::assertSame(
             ['oneOf' => [
                 ['anyOf' => [
