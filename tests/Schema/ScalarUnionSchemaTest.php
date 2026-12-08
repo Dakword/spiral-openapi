@@ -34,7 +34,7 @@ final class ScalarUnionSchemaTest extends TestCase
                     ['type' => 'string'],
                     ['type' => 'integer'],
                     ['type' => 'boolean'],
-                    ['type' => 'array', 'items' => ['type' => 'string']],
+                    ['type' => 'array', 'items' => ['type' => 'integer']],
                 ]],
                 ['type' => 'null'],
             ]],

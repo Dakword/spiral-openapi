@@ -797,9 +797,11 @@ final readonly class PhpAstParser
         if ($docComment === null) {
             return null;
         }
-        if (\preg_match(pattern: \sprintf('/@param\s+list<([^>]+)>\s+\$%s\b/', \preg_quote(str: $parameterName, delimiter: '/')), subject: $docComment, matches: $matches) !== 1) {
+        if (\preg_match(pattern: \sprintf('/@param\s+([^$\r\n]+?)\s+\$%s\b/', \preg_quote(str: $parameterName, delimiter: '/')), subject: $docComment, matches: $matches) !== 1) {
             return null;
         }
-        return \trim(string: $matches[1]);
+        $itemType = $this->listItemType($matches[1]);
+
+        return $itemType === null ? null : \trim($itemType);
     }
 }
