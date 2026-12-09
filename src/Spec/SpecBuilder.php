@@ -495,12 +495,16 @@ final readonly class SpecBuilder
                 continue;
             }
             foreach ($this->declaredAndInheritedProperties(classMetadata: $classesByName[$filterClass], classesByName: $classesByName) as $propertyMetadata) {
-                if ($propertyMetadata->source === $source) {
-                    $properties[] = $propertyMetadata;
+                if ($propertyMetadata->source !== $source) {
+                    continue;
                 }
+                $name = $source === PropertyMetadata::SOURCE_QUERY
+                    ? $this->queryParameterName($propertyMetadata)
+                    : $propertyMetadata->name;
+                $properties[$name] ??= $propertyMetadata;
             }
         }
-        return $properties;
+        return \array_values($properties);
     }
     /**
      * @param array<string, ClassMetadata> $classesByName
